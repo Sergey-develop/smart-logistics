@@ -1,0 +1,492 @@
+:root {
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-border: #e2e5eb;
+  --color-text: #171a21;
+  --color-text-muted: #656d7a;
+  --color-primary: #2f5fd8;
+  --color-primary-hover: #2450bd;
+  --color-primary-contrast: #ffffff;
+  --color-success-bg: #e6f6ec;
+  --color-success-text: #1a7f42;
+  --color-danger-bg: #fdeaea;
+  --color-danger-text: #c0392b;
+  --color-warning-bg: #fff4de;
+  --color-warning-text: #9a6a00;
+  --color-neutral-bg: #eef0f4;
+  --color-neutral-text: #4a5061;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 24, 34, 0.06), 0 1px 1px rgba(20, 24, 34, 0.04);
+  --shadow-md: 0 6px 20px rgba(20, 24, 34, 0.08);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 var(--space-3);
+  }
+}
+
+.app-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+
+.app-header__logo {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+/* Auction card */
+.auction-card {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auction-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.auction-card__badges {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.auction-card__cargo-num {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auction-card__route {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.auction-card__route-point {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auction-card__route-city {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.auction-card__route-date {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.auction-card__route-arrow {
+  color: var(--color-text-muted);
+}
+
+.auction-card__cargo {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.auction-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.auction-card__price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.auction-card__price-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.auction-card__price-per-km {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* List page layout */
+.auctions-page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.filters-panel-slot {
+  min-width: 0;
+}
+
+.auctions-page__filters {
+  position: sticky;
+  top: 72px;
+}
+
+.auctions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auctions-page__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.auctions-page__count {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.filters-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.filters-panel__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filters-panel__group-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.filters-panel__range {
+  /* Each .input is width:100%, and native date inputs have a sizeable
+     intrinsic min-width in Chromium — a flex row of two would overflow the
+     280px sidebar. Stacking avoids fighting the platform-native min-width. */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.filters-panel__range > span {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.filters-panel__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.filters-toggle {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .auctions-page {
+    grid-template-columns: 1fr;
+  }
+  .auctions-page__filters--desktop {
+    display: none;
+  }
+  .filters-toggle {
+    display: inline-flex !important;
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* Bets list */
+.bets-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bets-list__summary {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.bets-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.bets-table th,
+.bets-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bets-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  background: var(--color-neutral-bg);
+}
+
+.bets-table__row--cancelled {
+  opacity: 0.6;
+}
+
+.bets-table__inn {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.bets-table-wrap {
+  overflow-x: auto;
+}
+
+/* Detail page */
+.detail-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.detail-page__title {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.detail-page__badges {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.detail-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.detail-page__main,
+.detail-page__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detail-section {
+  padding: var(--space-4);
+}
+
+.detail-section__title {
+  font-size: 15px;
+  margin: 0 0 var(--space-3);
+}
+
+.detail-section__note {
+  margin-top: var(--space-3);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-route {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.detail-route__point {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.detail-route__op {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.detail-route__city {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.detail-route__address,
+.detail-route__date {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.detail-kv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.detail-kv > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-kv dt {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.detail-kv dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail-kv__accent {
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.detail-contacts {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .detail-page__grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-kv {
+    grid-template-columns: 1fr;
+  }
+}
+
+.set-bet-form {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 480px;
+}
+
+.bet-page__back {
+  margin-bottom: var(--space-3);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
